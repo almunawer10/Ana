@@ -487,7 +487,7 @@ function openCourse(id){
   const c=C[id], s=S[c.s];
   const list=(arr,tag='ul')=>arr.length?`<${tag}>${arr.map(x=>`<li>${esc(x)}</li>`).join('')}</${tag}>`:'<p>—</p>';
   const hdr=c.h.length?c.h:[...new Set(c.ses.flatMap(r=>Object.keys(r)))];
-  const ses=c.ses.length?`<div class="blk"><h4><i></i>مواعيد الانعقاد والتفاصيل${c.ses.length>1?` (${fmtN(c.ses.length)} دفعات)`:''}</h4><div style="overflow:auto"><table class="ses"><thead><tr>${hdr.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${c.ses.map(r=>`<tr>${hdr.map(h=>`<td><bdi dir="auto">${esc(/تاريخ/.test(h)?fd(r[h]):(r[h]||''))}</bdi></td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`:'';
+  const ses=c.ses.length?`<div class="blk"><h4><i></i>مواعيد الانعقاد والتفاصيل${c.ses.length>1?` (${fmtN(c.ses.length)} دفعات)`:''}</h4><div style="overflow:auto"><table class="ses"><thead><tr>${hdr.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${c.ses.map(r=>`<tr>${hdr.map(h=>`<td>${/تاريخ/.test(h)?`<bdi dir="ltr">${esc(fd(r[h]))}</bdi>`:esc(r[h]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`:'';
   $('#modal').innerHTML=`
     <div class="mh"><button class="x" aria-label="إغلاق" onclick="closeModal()">×</button>
       <div class="crumb">${esc(s.name)}${c.c?' › '+esc(c.c):''}</div><h2>${esc(c.t)}</h2></div>
